@@ -24,6 +24,30 @@
           "value": "该极限将确定这类直和不可分置换的三次增长阶及其首项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-length fiber is empty by the positivity guard and its extended ratio value is irrelevant to atTop. At length one the singleton permutation meets the vacuous cut and avoidance conditions.",
+        "correspondence": {
+          "conclusion": "The cardinality at n, divided by n cubed over six in the reals, tends to one as n tends to infinity through positive lengths.",
+          "correspondence": "Shift the positions and values by one to compare the manuscript with Fin n. The filtered cardinality yields a_n, and Lean expresses the positive-length asymptotic with natural atTop.",
+          "definitions": "Permutations are bijections on the first n labels. Classical occurrences compare the relative order of chosen values, and direct-sum decomposability is characterized by a proper cut without a crossing inversion.",
+          "hypotheses": "Each counted object has positive length, is indecomposable under direct sum, and avoids every occurrence of both classical patterns 321 and 1342.",
+          "reviewer": "site-review-t2UaYxZ_qexNI75MW3yc0B09kTd-9kuZkMDMdRXS5F8",
+          "scope": "The target captures the author’s experimental observation as a question. The printed fixed-inversion count, its conditional bound, and the growth of the full avoidance class are separate source statements.",
+          "source_statement": "In §1, p. 3, lines 107–108, Franklín reports experimental evidence for growth of the starred fixed-length class like n cubed over six."
+        },
+        "dependencies": "Target.lean uses Mathlib and the named local definitions. The reference to Albert et al. and the fixed-inversion declarations supply mathematical context for the paper discussion.",
+        "domains": "Lengths are positive natural numbers in the manuscript and positions and values are finite ordered labels. The sequence of ratios has real values and the limit is taken over natural atTop.",
+        "evidence": {
+          "audit_sha256": "ecdd58f2462ea2f13392f59af5fdb728d2111ae20f1ab1e81718ce048cdcfab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6b7c6fc8d0f9160a31868b1ef4f6eeec906250e7f446b9a54d3fd3c9d742f7d"
+        },
+        "nonvacuity": "The permutation with increasing prefix 2, 3, …, n followed by 1 qualifies at every positive length, including the singleton case. The final 1 crosses every proper cut and cannot be the second-smallest value in a 1342 occurrence.",
+        "preparer": "site-publication-5184f00dde402e297f439d21b7890686267645ee",
+        "reviewer": "site-review-t2UaYxZ_qexNI75MW3yc0B09kTd-9kuZkMDMdRXS5F8",
+        "source_sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c",
+        "target_digest": "5cf436f0f91bf955d5748471409fa4ac14ba83c17b2997a16d4e37945380123e"
+      },
       "source": {
         "authors": [
           "Atli Fannar Franklín"
@@ -34,7 +58,7 @@
         "revision": "5184f00dde402e297f439d21b7890686267645ee",
         "sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5cf436f0f91bf955d5748471409fa4ac14ba83c17b2997a16d4e37945380123e"
     }
   }
