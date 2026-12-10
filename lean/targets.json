@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020908-964A-FranklinIndecomposable3211342CubicAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $S_n^*(321,1342)$ be the set of permutations of length $n$ that are indecomposable under direct sum and avoid both classical patterns $321$ and $1342$. Put $a_n=|S_n^*(321,1342)|$.\n\nFranklín reports that experimental results suggest $a_n\\sim n^3/6$. Does the following limit hold as $n$ tends to infinity through the positive integers?\n\n$$\\lim_{n\\to\\infty}\\frac{a_n}{n^3/6}=1.$$",
+          "title": "Franklín’s cubic asymptotic question for sum-indecomposable 321- and 1342-avoiders",
+          "value": "The limit would determine both the cubic order of growth and the leading coefficient of the sum-indecomposable class."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $S_n^*(321,1342)$ 为长度为 $n$、直和不可分且同时避免经典模式 $321$ 和 $1342$ 的置换集合。令 $a_n=|S_n^*(321,1342)|$。\n\nFranklín 报告说，实验结果提示 $a_n\\sim n^3/6$。当 $n$ 沿正整数趋于无穷时，下列极限是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{a_n}{n^3/6}=1.$$",
+          "title": "Franklín 关于避免 321 和 1342 的直和不可分置换的三次渐近问题",
+          "value": "该极限将确定这类直和不可分置换的三次增长阶及其首项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Atli Fannar Franklín"
+        ],
+        "locator": "arXiv:2410.07467v4, §1 (Introduction), printed p. 3, archived text lines 106–109, sentence beginning “Experimental results suggest”. 第 1 节印刷第 3 页，存档文本第 106–109 行。",
+        "path": "README.md",
+        "prior_credit": "Franklín reports the experimental cubic asymptotic for the sum-indecomposable class and attributes the exponential growth of all avoiders to Albert et al. The preceding upper-bound discussion uses the printed inversion-count conjecture. TrureTuring’s pinned results give a structural classification, a corrected fixed-inversion count and a refutation of that inversion formula. The fixed-length asymptotic requires an enumeration or estimates by length.",
+        "revision": "5184f00dde402e297f439d21b7890686267645ee",
+        "sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c"
+      },
+      "state": "preparing",
+      "target_digest": "5cf436f0f91bf955d5748471409fa4ac14ba83c17b2997a16d4e37945380123e"
+    }
+  }
 }
