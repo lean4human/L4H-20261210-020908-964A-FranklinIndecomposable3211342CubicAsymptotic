@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $S_n^*(321,1342)$ be the set of permutations of length $n$ that are indecomposable under direct sum and avoid both classical patterns $321$ and $1342$. Put $a_n=|S_n^*(321,1342)|$.",
+      "id": "length-permutations",
+      "lean_fragment": "noncomputable def Franklin3211342Length.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun π : Equiv.Perm (Fin n) =>\n    0 < n ∧ Franklin3211342Length.IsSumIndecomposable π ∧\n      ¬ Franklin3211342Length.Contains321 π ∧\n      ¬ Franklin3211342Length.Contains1342 π).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$. The direct sum $\\rho\\oplus\\tau$ concatenates $\\rho$ with the entries of $\\tau$ increased by the length of $\\rho$. The permutation $\\pi$ is sum-indecomposable if it has no such decomposition into two nonempty permutations. Equivalently, for every cut $1\\le c<n$, some positions $i\\le c<j$ satisfy $\\pi_i>\\pi_j$.",
+      "id": "sum-indecomposability",
+      "lean_fragment": "def Franklin3211342Length.IsSumIndecomposable {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ cut : ℕ, 0 < cut → cut < n →\n    ∃ i j : Fin n, i.val < cut ∧ cut ≤ j.val ∧ π j < π i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $321$ consists of positions $i<j<k$ with $\\pi_k<\\pi_j<\\pi_i$.",
+      "id": "classical-321",
+      "lean_fragment": "def Franklin3211342Length.Contains321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π j ∧ π j < π i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $1342$ consists of positions $i<j<k<\\ell$ with $\\pi_i<\\pi_\\ell<\\pi_j<\\pi_k$.",
+      "id": "classical-1342",
+      "lean_fragment": "def Franklin3211342Length.Contains1342 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ i j k l : Fin n, i < j ∧ j < k ∧ k < l ∧\n    π i < π l ∧ π l < π j ∧ π j < π k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Avoidance means there is no occurrence of either pattern.",
+      "id": "simultaneous-avoidance",
+      "lean_fragment": "¬ Franklin3211342Length.Contains321 π ∧\n      ¬ Franklin3211342Length.Contains1342 π",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Franklín reports that experimental results suggest $a_n\\sim n^3/6$. Does the following limit hold as $n$ tends to infinity through the positive integers?\n\n$$\\lim_{n\\to\\infty}\\frac{a_n}{n^3/6}=1.$$",
+      "id": "cubic-asymptotic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => (Franklin3211342Length.count n : ℝ) / ((n : ℝ) ^ 3 / 6))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5184f00dde402e297f439d21b7890686267645ee",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the positive-length count through classical occurrence and cut predicates, then asks for a real ratio limit of one.",
+      "credit": "Atli Fannar Franklín reported the numerical observation in arXiv:2410.07467v4, printed page 3. Albert and coauthors are cited there for the growth of the full avoidance class. TrureTuring’s pinned results concern structure and fixed inversions.",
+      "motivation": "The asymptotic would determine the cubic growth and the leading coefficient for the sum-indecomposable part of the avoidance class.",
+      "statement": "For each positive integer $n$, let $S_n^*(321,1342)$ be the set of permutations of length $n$ that are indecomposable under direct sum and avoid both classical patterns $321$ and $1342$. Put $a_n=|S_n^*(321,1342)|$.\n\nFranklín reports that experimental results suggest $a_n\\sim n^3/6$. Does the following limit hold as $n$ tends to infinity through the positive integers?\n\n$$\\lim_{n\\to\\infty}\\frac{a_n}{n^3/6}=1.$$",
+      "title": "Franklín’s cubic asymptotic question for sum-indecomposable 321- and 1342-avoiders"
+    },
+    "zh": {
+      "contribution": "冻结命题以切口逆序和经典模式出现定义正长度计数，并把实验观察写为实数比值收敛到一的明确问题。",
+      "credit": "Atli Fannar Franklín 在 arXiv:2410.07467v4 印刷第 3 页报告实验观察，并把全体避免置换的指数增长归于 Albert 等人。TrureTuring 的固定声明涉及结构和固定逆序数。",
+      "motivation": "确定该渐近式将给出同时避免两种经典模式的直和不可分置换类的三次增长阶和首项系数。",
+      "statement": "对每个正整数 $n$，设 $S_n^*(321,1342)$ 为长度为 $n$、直和不可分且同时避免经典模式 $321$ 和 $1342$ 的置换集合。令 $a_n=|S_n^*(321,1342)|$。\n\nFranklín 报告说，实验结果提示 $a_n\\sim n^3/6$。当 $n$ 沿正整数趋于无穷时，下列极限是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{a_n}{n^3/6}=1.$$",
+      "title": "Franklín 关于避免 321 和 1342 的直和不可分置换的三次渐近问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020908-964A-FranklinIndecomposable3211342CubicAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The zero-length fiber is empty by the positivity guard and its extended ratio value is irrelevant to atTop. At length one the singleton permutation meets the vacuous cut and avoidance conditions.",
+    "correspondence": {
+      "conclusion": "The cardinality at n, divided by n cubed over six in the reals, tends to one as n tends to infinity through positive lengths.",
+      "correspondence": "Shift the positions and values by one to compare the manuscript with Fin n. The filtered cardinality yields a_n, and Lean expresses the positive-length asymptotic with natural atTop.",
+      "definitions": "Permutations are bijections on the first n labels. Classical occurrences compare the relative order of chosen values, and direct-sum decomposability is characterized by a proper cut without a crossing inversion.",
+      "hypotheses": "Each counted object has positive length, is indecomposable under direct sum, and avoids every occurrence of both classical patterns 321 and 1342.",
+      "reviewer": "site-review-t2UaYxZ_qexNI75MW3yc0B09kTd-9kuZkMDMdRXS5F8",
+      "scope": "The target captures the author’s experimental observation as a question. The printed fixed-inversion count, its conditional bound, and the growth of the full avoidance class are separate source statements.",
+      "source_statement": "In §1, p. 3, lines 107–108, Franklín reports experimental evidence for growth of the starred fixed-length class like n cubed over six."
+    },
+    "dependencies": "Target.lean uses Mathlib and the named local definitions. The reference to Albert et al. and the fixed-inversion declarations supply mathematical context for the paper discussion.",
+    "domains": "Lengths are positive natural numbers in the manuscript and positions and values are finite ordered labels. The sequence of ratios has real values and the limit is taken over natural atTop.",
+    "nonvacuity": "The permutation with increasing prefix 2, 3, …, n followed by 1 qualifies at every positive length, including the singleton case. The final 1 crosses every proper cut and cannot be the second-smallest value in a 1342 occurrence.",
+    "preparer": "site-publication-5184f00dde402e297f439d21b7890686267645ee",
+    "reviewer": "site-review-t2UaYxZ_qexNI75MW3yc0B09kTd-9kuZkMDMdRXS5F8",
+    "source_sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c",
+    "target_digest": "5cf436f0f91bf955d5748471409fa4ac14ba83c17b2997a16d4e37945380123e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atli Fannar Franklín"
+    ],
+    "locator": "arXiv:2410.07467v4, §1 (Introduction), printed p. 3, archived text lines 106–109, sentence beginning “Experimental results suggest”. 第 1 节印刷第 3 页，存档文本第 106–109 行。",
+    "path": "README.md",
+    "prior_credit": "Franklín reports the experimental cubic asymptotic for the sum-indecomposable class and attributes the exponential growth of all avoiders to Albert et al. The preceding upper-bound discussion uses the printed inversion-count conjecture. TrureTuring’s pinned results give a structural classification, a corrected fixed-inversion count and a refutation of that inversion formula. The fixed-length asymptotic requires an enumeration or estimates by length.",
+    "revision": "5184f00dde402e297f439d21b7890686267645ee",
+    "sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c"
+  },
+  "source_digest": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c",
+  "sources": {
+    "README.md": {
+      "sha256": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Every proper cut is crossed by an inversion. -/\ndef Franklin3211342Length.IsSumIndecomposable {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ cut : ℕ, 0 < cut → cut < n →\n    ∃ i j : Fin n, i.val < cut ∧ cut ≤ j.val ∧ π j < π i\n\ndef Franklin3211342Length.Contains321 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ i j k : Fin n, i < j ∧ j < k ∧ π k < π j ∧ π j < π i\n\ndef Franklin3211342Length.Contains1342 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ i j k l : Fin n, i < j ∧ j < k ∧ k < l ∧\n    π i < π l ∧ π l < π j ∧ π j < π k\n\nnoncomputable def Franklin3211342Length.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun π : Equiv.Perm (Fin n) =>\n    0 < n ∧ Franklin3211342Length.IsSumIndecomposable π ∧\n      ¬ Franklin3211342Length.Contains321 π ∧\n      ¬ Franklin3211342Length.Contains1342 π).card\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ => (Franklin3211342Length.count n : ℝ) / ((n : ℝ) ^ 3 / 6))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "5cf436f0f91bf955d5748471409fa4ac14ba83c17b2997a16d4e37945380123e"
+  },
+  "target_id": "proposition"
+}

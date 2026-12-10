@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the positivity condition removes the empty permutation. At n = 1 the unique permutation qualifies because all proper cuts and pattern witnesses are absent.",
+      "clause": "length-permutations",
+      "conclusion": "The cardinality counts exactly the specified permutations at the chosen length and supplies the numerator of the real ratio.",
+      "definitions": "Adding one to positions and values identifies Fin n permutations with permutations of the one-based set [n]. The filter cardinality is a_n.",
+      "dependencies": "The count depends on the three local predicates, the finite universe on Equiv.Perm (Fin n), and the cardinality of its filtered finset.",
+      "hypotheses": "The filter requires positive length, a crossing inversion at every proper cut, and the absence of both specified classical patterns.",
+      "nonvacuity": "The permutation 2, 3, …, n, 1 qualifies for n at least two. The final 1 crosses each proper cut and the preceding block is increasing.",
+      "quantifiers": "For each positive natural length n, the finite universe ranges over every bijection of Fin n with itself, once per permutation.",
+      "scope_and_credit": "Franklín defines the starred class by length in §1, printed p. 2, lines 74–78. The neighboring inversion count ranges across lengths at fixed k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cuts at 0 and n are excluded because they would give an empty block. The sole length-one permutation has no proper cut and qualifies.",
+      "clause": "sum-indecomposability",
+      "conclusion": "A direct-sum cut has no crossing inversion. Requiring a crossing inversion at every proper cut therefore gives precisely sum-indecomposability.",
+      "definitions": "Without a crossing inversion, every left value is below every right value. Since the values form a permutation, the left block contains exactly the smallest c values and the blocks form a direct sum.",
+      "dependencies": "The equivalence uses the strict order and the bijection on Fin n so that comparing all left and right values determines their two value sets.",
+      "hypotheses": "Both blocks are nonempty at each proper cut. One-based i ≤ c < j becomes i.val < cut ≤ j.val after subtracting one from position labels.",
+      "nonvacuity": "At length two, 21 has a crossing inversion at its only proper cut, and 12 is the direct sum of two singleton permutations.",
+      "quantifiers": "For every natural cut c with 0 < c < n, Lean requires two positions in Fin n separated by the cut and carrying an inversion.",
+      "scope_and_credit": "Franklín adopts direct-sum decomposability from Lentin and Comtet and defines an inversion in §1, printed p. 1, lines 29–39.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below three no witness can exist. At length three the name pattern 321 identifies the unique decreasing permutation.",
+      "clause": "classical-321",
+      "conclusion": "Contains321 holds exactly when a decreasing subsequence of three terms occurs. The count excludes each such permutation.",
+      "definitions": "The first, second and third selected values have ranks 3, 2 and 1 because the inequalities put the third below the second and the second below the first.",
+      "dependencies": "The definition uses strict comparisons of positions and values of a bijection. The relational order is preserved by shifting between one-based and zero-based labels.",
+      "hypotheses": "The witnesses are positions of a permutation in increasing order. Positions may be separated, as allowed for classical patterns.",
+      "nonvacuity": "The decreasing permutation 321 witnesses the occurrence predicate, and the increasing permutation 123 avoids the pattern at the same length.",
+      "quantifiers": "An occurrence is an existential triple of positions in Fin n. The strict position chain makes all three positions distinct and preserves subsequence order.",
+      "scope_and_credit": "Franklín gives the classical order-isomorphism and avoidance definitions in §1, lines 46–56, following Bevan’s notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below four, the four strictly increasing positions cannot be chosen. At length four, the word 1342 itself realizes these ranks.",
+      "clause": "classical-1342",
+      "conclusion": "Contains1342 detects exactly the stated pattern occurrence, and the corresponding negation in count imposes avoidance.",
+      "definitions": "The chain π i < π l < π j < π k gives ranks 1, 3, 4 and 2 in position order, exactly the classical pattern 1342.",
+      "dependencies": "The occurrence predicate uses the order of Fin n and the values of Equiv.Perm (Fin n). The count applies the negation of this particular predicate.",
+      "hypotheses": "The input is a permutation and the four positions are strictly increasing. The displayed chain constrains relative ranks of the values.",
+      "nonvacuity": "The word 1342 satisfies the predicate at length four. The sum-indecomposable word 2341 is a length-four example that avoids it.",
+      "quantifiers": "An occurrence is an existential quadruple of positions in Fin n ordered i < j < k < l, with one strict order on all four selected values.",
+      "scope_and_credit": "The rank convention comes from Franklín’s classical pattern definition on printed p. 2, lines 51–56. The named pair occurs on printed p. 3, lines 107–108.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 and n = 2 both avoidance conditions hold automatically. At n = 3 the 321 condition still excludes a decreasing triple.",
+      "clause": "simultaneous-avoidance",
+      "conclusion": "A witness to either occurrence is sufficient for exclusion from the count. Admission to the count requires both individual avoidance predicates.",
+      "definitions": "Avoidance of the pair is the conjunction of the absence of a classical 321 occurrence and the absence of a classical 1342 occurrence.",
+      "dependencies": "The filter uses the two local classical pattern predicates and interprets the conditions with conjunction and propositional negation.",
+      "hypotheses": "Both negations are required of each same candidate permutation, together with positive length and sum-indecomposability in the filter.",
+      "nonvacuity": "At length four 2341 avoids both patterns. A permutation beginning 432 at length four contains 321 and fails the conjunction.",
+      "quantifiers": "For each candidate permutation, both existential occurrence claims are negated over their full tuple domains of Fin n positions.",
+      "scope_and_credit": "Franklín defines avoidance of several patterns in §1, printed p. 2, lines 51–56, and uses the pair 321 and 1342 in the fixed-length observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive for every positive length. The natural atTop filter eventually excludes zero, so Lean’s division at zero has no effect.",
+      "clause": "cubic-asymptotic",
+      "conclusion": "The target asserts convergence of a_n divided by n cubed over six to the real number one, fixing the leading coefficient at one sixth.",
+      "definitions": "The numerator is the real cast of the cardinality at n. The denominator is the cube of the real cast of n divided by six, so division is real.",
+      "dependencies": "The proposition uses the local count and Mathlib real division, natural atTop and the real neighborhood filter. It has no fixed-inversion premise.",
+      "hypotheses": "The ratio uses the sum-indecomposable avoiders at each positive length. Its eventual behavior is independent of the value assigned at zero.",
+      "nonvacuity": "Positive lengths form a cofinal subset of the natural indices. For each such length the class has an explicit member ending in 1 with an increasing prefix.",
+      "quantifiers": "The ratio is a sequence on natural lengths tending to infinity. In real epsilon terms, every positive tolerance must hold for all lengths beyond a sufficiently large threshold.",
+      "scope_and_credit": "Franklín reported numerical evidence in §1, printed p. 3, archived lines 107–108. The frozen manuscript promotes that observation to an affirmative limit question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6b7c6fc8d0f9160a31868b1ef4f6eeec906250e7f446b9a54d3fd3c9d742f7d",
+  "repository": "lean4human/L4H-20261210-020908-964A-FranklinIndecomposable3211342CubicAsymptotic",
+  "reviewer_operation": "site-review-t2UaYxZ_qexNI75MW3yc0B09kTd-9kuZkMDMdRXS5F8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Franklín’s §1 defines direct sum and inversions on printed p. 1 and classical avoidance and the starred fixed-length class on printed p. 2. The observation on p. 3, archived lines 107–108, specifies this class and the leading term n cubed over six. The frozen manuscript supplies the count and real limit explicitly. The clauses cover positive length, the cut criterion, both ranked occurrences, avoidance of each, and convergence to one. The adjacent conjecture at fixed inversion number and the cited growth of all avoiders are separate statements.",
+  "source_digest": "7a9472cb822d13cf459cadfcc57cfc5ab2360fa2d69fbf838e043c5cdb14130c",
+  "target_id": "proposition"
+}
